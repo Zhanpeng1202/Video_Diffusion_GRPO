@@ -452,7 +452,7 @@ def train_one_step(
         with open('./reward.txt', 'a') as f: 
             f.write(f"{gathered_reward.mean().item()}\n")
 
-    #计算advantage
+    #calculate advantage
     if args.use_group:
         n = len(samples["rewards"]) // (args.num_generations)
         advantages = torch.zeros_like(samples["rewards"])
