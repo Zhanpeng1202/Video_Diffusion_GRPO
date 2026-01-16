@@ -86,7 +86,6 @@ def video_first_frame_to_pil(video_path):
     return pil_image
 
 
-
 def sd3_time_shift(shift, t):
     return (shift * t) / (1 + (shift - 1) * t)
     
@@ -101,6 +100,8 @@ def flux_step(
     grpo: bool,
     sde_solver: bool,
 ):
+    # gaussain policy 
+    # pi(x_t+1 | x_t) = N(x_t + dsigma * v, )
     sigma = sigmas[index]
     dsigma = sigmas[index + 1] - sigma
     prev_sample_mean = latents + dsigma * model_output
@@ -172,6 +173,7 @@ def unpack_latents(latents, height, width, vae_scale_factor):
     latents = latents.reshape(batch_size, channels // (2 * 2), height, width)
 
     return latents
+
 
 def run_sample_step(
         args,
@@ -500,7 +502,7 @@ def train_one_step(
                 sample["latents"][:,_],
                 sample["next_latents"][:,_],
                 sample["encoder_hidden_states"],
-                sample["negative_prompt_embeds"],
+                sample["negat ive_prompt_embeds"],
                 transformer,
                 sample["timesteps"][:,_],
                 perms[i][_],
